@@ -1,3 +1,4 @@
 /doxygen-output
 /dist
 /network_wrapper.egg-info
+/__pycache__/

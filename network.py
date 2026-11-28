@@ -43,7 +43,7 @@ import time
 import inspect
 import fhs
 modulename = 'network'
-fhs.module_info(modulename, 'Networking made easy', '0.4', 'Bas Wijnen <wijnen@debian.org>')
+fhs.module_info(modulename, 'Networking made easy', '0.5', 'Bas Wijnen <wijnen@debian.org>')
 fhs.module_option(modulename, 'tls', 'default tls hostname for server sockets. The code may ignore this option. Set to - to request that tls is disabled on the server. If left empty, detects hostname.', default = '')
 import traceback
 
@@ -757,7 +757,7 @@ def add_write(fd, cb, error = None): # {{{
 def add_timeout(abstime, cb): # {{{
 	_timeouts.append([abstime, cb])
 	ret = _timeouts[-1]
-	_timeouts.sort()
+	_timeouts.sort(key = lambda x: x[0])
 	return ret
 # }}}
 
